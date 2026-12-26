@@ -2,11 +2,23 @@
 
 简体中文 · 繁體中文 · English — 同一安装包，右上角切换语言。
 
-[下载 / Downloads](https://github.com/DanielYongZhang/AIsysTwin-V1.5/releases/tag/v1.5) · [中文 4K 视频](https://github.com/DanielYongZhang/AIsysTwin-V1.5/releases/download/v1.5/AIsysTwin-zh-4K-V3.mp4) · [English 4K video](https://github.com/DanielYongZhang/AIsysTwin-V1.5/releases/download/v1.5/AIsysTwin-en-4K-V3.mp4)
-
 **用自然语言开发工业数字孪生的 macOS 桌面工具。** 打开自己的 NWD、IFC 模型，或者用平面图、照片、一段文字生成模型，然后直接告诉 AI 要做什么，成果可发布成网页。
 
 *AI-native desktop tool for building industrial digital twins on macOS. Open NWD/IFC models or generate one from drawings, photos or text, then build monitoring apps in plain language and publish them as web pages. In V1.5, choose Simplified Chinese, Traditional Chinese or English in the top-right language selector. The desktop app remembers your choice. Documentation is mainly in Chinese.*
+
+## 中文演示 · 从图纸到空间智能
+
+Daniel 博士 · 06:30 · 数字分身与合成旁白，电厂演示使用模拟数据。
+
+https://github.com/user-attachments/assets/a1680cdf-1532-4772-b965-2542a2c48139
+
+## English demo · From Drawings to Spatial Intelligence
+
+Dr. Daniel · 06:30 · Digital avatar and synthetic narration. The plant demo uses simulated data.
+
+https://github.com/user-attachments/assets/e008c220-39c2-4303-981b-42897bd22839
+
+[软件安装包和源码 / macOS installer and source code](https://github.com/DanielYongZhang/AIsysTwin-V1.5/releases/tag/v1.5)
 
 ![应用与模型联动](docs/images/app.jpg)
 
