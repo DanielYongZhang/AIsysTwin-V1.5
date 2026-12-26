@@ -1,56 +1,40 @@
 # AIsysTwin V1.5
 
-简体中文 · 繁體中文 · English — 同一安装包，右上角切换语言。
+[![English](docs/images/en.svg)](https://github.com/DanielYongZhang/AIsysTwin-V1.5#readme) [![简体中文](docs/images/zh-CN.svg)](README.zh-CN.md) [![繁體中文](docs/images/zh-TW.svg)](README.zh-TW.md)
 
-**用自然语言开发工业数字孪生的 macOS 桌面工具。** 打开自己的 NWD、IFC 模型，或者用平面图、照片、一段文字生成模型，然后直接告诉 AI 要做什么，成果可发布成网页。
+**Build industrial digital twins in plain language on macOS.** Open an NWD or IFC model, or start with a drawing, photo or description. Connect equipment data to the 3D scene and publish an interactive monitoring dashboard.
 
-*AI-native desktop tool for building industrial digital twins on macOS. Open NWD/IFC models or generate one from drawings, photos or text, then build monitoring apps in plain language and publish them as web pages. In V1.5, choose Simplified Chinese, Traditional Chinese or English in the top-right language selector. The desktop app remembers your choice. Documentation is mainly in Chinese.*
+[Download for Mac (Apple Silicon)](https://github.com/DanielYongZhang/AIsysTwin-V1.5/releases/download/v1.5/AIsysTwin-1.5-arm64.dmg) · [Release notes and source code](https://github.com/DanielYongZhang/AIsysTwin-V1.5/releases/tag/v1.5)
 
-## 中文演示 · 从图纸到空间智能
-
-Daniel 博士 · 06:30 · 数字分身与合成旁白，电厂演示使用模拟数据。
-
-https://github.com/user-attachments/assets/a1680cdf-1532-4772-b965-2542a2c48139
-
-## English demo · From Drawings to Spatial Intelligence
+## From Drawings to Spatial Intelligence
 
 Dr. Daniel · 06:30 · Digital avatar and synthetic narration. The plant demo uses simulated data.
 
 https://github.com/user-attachments/assets/e008c220-39c2-4303-981b-42897bd22839
 
-[软件安装包和源码 / macOS installer and source code](https://github.com/DanielYongZhang/AIsysTwin-V1.5/releases/tag/v1.5)
+![A waste-to-energy plant in the English workbench](docs/images/workbench-en.jpg)
 
-![应用与模型联动](docs/images/app.jpg)
+## Get started
 
-## 能做什么
+Requires macOS 14 or later on Apple Silicon. Node.js and the GitHub Copilot CLI are included.
 
-- **打开模型**：本机只读解析 NWD（Navisworks 448 格式）和 IFC，可搜索构件和属性，模型文件不上传。
-- **没有模型也能开始**：从平面图、PDF、效果图或文字描述生成可编辑的概念模型。
-- **设备与数据**：传感器、充电桩、闸口、地磅等 16 类设备，支持模拟数据、HTTP 轮询和 WebSocket。
-- **应用开发**：AI 编写监控页面，菜单、设备列表与三维模型双向联动，并自动检查每个按钮。
-- **随处可改**：模型元素、设备、图标、页面文字和布局都能直接修改，可撤销。
-- **项目文件夹**：预览图片、PDF、Office、表格和视频，拖给 AI，或让 AI 自己查找。
-- **发布与导出**：单个 HTML、带登录的网站、IFC、GLB；NWD、RVT 需用 Autodesk 软件完成最后一步。
+1. Open the DMG and drag AIsysTwin to Applications. The app is not notarized by Apple. If macOS blocks it, use **System Settings → Privacy & Security → Open Anyway** only if you trust the source, or build it yourself.
+2. Choose English, Simplified Chinese or Traditional Chinese at the top right. The app remembers your choice.
+3. Sign in with a GitHub Copilot account to use the AI assistant. You can open, edit and publish models without signing in.
+4. Drag the [sample plan](examples/site-plan.pdf) into the assistant and ask it to build a plant model from the drawing.
 
-| 让 AI 从文件夹找图建模 | 预览图纸并选页 |
-| --- | --- |
-| ![从图纸建模](docs/images/model.jpg) | ![图纸预览](docs/images/pdf.jpg) |
+## Features
 
-## 安装
+- Search components and properties in locally processed NWD and IFC models without modifying the original files.
+- Turn plans, PDFs, renderings or text into editable concept models.
+- Connect 16 device types to simulated data, HTTP polling or WebSocket feeds.
+- Generate dashboards with linked menus, equipment lists and 3D views. Edit the layout, labels, devices and geometry, or undo changes.
+- Preview project documents and media. Select files yourself or let the assistant find them with your permission.
+- Export HTML, IFC or GLB, or publish a website with sign-in. Final conversion to NWD or RVT requires Autodesk software.
 
-需要 macOS 14 或更新版本、Apple 芯片。
+## Build from source
 
-1. 在 [Releases](../../releases) 下载 DMG，把 AIsysTwin 拖进“应用程序”。
-2. 安装包没有经过 Apple 公证，第一次打开会被拦截。请到“系统设置 → 隐私与安全性”，点“仍要打开”。只对您信任的来源这样做，也可以自己构建。
-3. 使用 AI 助手需要有 GitHub Copilot 权限的账号，在软件里点“登录 GitHub Copilot”。不登录也能打开、编辑和发布模型。
-
-安装包已自带 Node.js 和 GitHub Copilot CLI，不需要另外安装。
-
-**第一次使用**：打开 AIsysTwin，把 [示例平面图](examples/site-plan.pdf) 拖到 AI 助手，输入“按这张图建一个厂区模型”。完整说明见 [使用说明](desktop/README.md)。
-
-## 自己构建
-
-需要 Apple 芯片的 Mac、Xcode Command Line Tools，以及从 nodejs.org 或 nvm 安装的 Node.js 20 或更新版本（Homebrew 版 Node 依赖本机库，不能打包）。
+Use an Apple Silicon Mac with Xcode Command Line Tools and Node.js 20 or later installed via nodejs.org or nvm. Homebrew Node depends on local libraries and cannot be bundled.
 
 ```sh
 git clone https://github.com/DanielYongZhang/AIsysTwin-V1.5.git
@@ -61,37 +45,26 @@ npm run build
 node desktop/install.mjs
 ```
 
-`npm run build` 生成 `desktop/release/` 下的 DMG，`install.mjs` 把它安装到 `~/Applications`。
+The build produces a DMG in `desktop/release/`. The install script installs the app in `~/Applications`.
 
-| 目录 | 内容 |
+| Location | Purpose |
 | --- | --- |
-| `desktop/*.swift` | 窗口、文件访问、发布 |
-| `desktop/*.cpp`、`*.hpp` | NWD 解析 |
-| `desktop/viewer.mjs`、`overlay.mjs`、`elements.mjs` | 三维显示、设备和可编辑元素 |
-| `desktop/tools.mjs`、`runner.mjs`、`agent.mjs` | AI 可用的工具、执行和对话 |
-| `desktop/studio.mjs`、`page-edit.mjs` | 应用沙箱和页面编辑 |
-| `desktop/ifc-*.mjs`、`export.mjs`、`handoff.mjs` | IFC 读写和导出 |
-| `desktop/portable/` | Windows 实验版，功能较少，未经验收 |
+| `desktop/*.swift` | Windows, file access and publishing |
+| `desktop/*.cpp`, `*.hpp` | NWD reader |
+| `desktop/viewer.mjs`, `overlay.mjs`, `elements.mjs` | 3D scene, devices and editable objects |
+| `desktop/tools.mjs`, `runner.mjs`, `agent.mjs` | AI tools, execution and chat |
+| `desktop/studio.mjs`, `page-edit.mjs` | App sandbox and page editing |
+| `desktop/ifc-*.mjs`, `export.mjs`, `handoff.mjs` | IFC support and export |
+| `desktop/portable/` | Experimental Windows build with limited features |
 
-## 隐私
+## Privacy and limitations
 
-- 模型在本机解析。使用 AI 时，需求、附件、查到的构件名称与属性、截图和应用源码会发送给 GitHub Copilot，首次发送前会征求同意。
-- AI 读取项目文件夹里的文件内容前会逐个询问。
-- 发布的网页包含真实模型几何，能打开网页的人就能取得其中的模型。
+Models are parsed locally. With your consent, the assistant sends prompts, attachments, matching component names and properties, screenshots and app code to GitHub Copilot. It asks before reading individual project files. Anyone who can access a published page can obtain the embedded geometry.
 
-## 已知限制
+Generated models are conceptual, not for construction, measurement or clash detection. Hidden details are inferred. NWD support is limited to tested Navisworks 448 files; large models use simplified views. NWD and RVT conversion scripts have not been verified in Navisworks or Revit. Live data is read-only. This app cannot replace a DCS or SIS.
 
-- 生成的是概念模型，不能用于施工、测量或碰撞审查；看不到的部分会标为“推测”。
-- NWD 仅支持已测试的格式，大模型按精简层显示。NWD、RVT 不能直接写出，转换脚本尚未在真实 Navisworks、Revit 环境验证。
-- 只读取现场数据，不下发控制指令。不能代替 DCS、SIS 等安全系统。
-- 界面目前只有中文。
+## Contributing and licensing
 
-## 参与
+Issues and pull requests are welcome. Include your software version and error message, never confidential drawings or models. Run `npm test` before submitting code. See the [detailed guide in Simplified Chinese](desktop/README.md).
 
-欢迎提交 Issue 和 Pull Request。**请不要上传有保密要求的工程模型或图纸**；报告模型读取问题时，请说明软件版本和报错文字。提交代码前请运行 `npm test`。
-
-## 许可
-
-代码以 [MIT](LICENSE) 许可发布。第三方组件见 [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES.md)；GitHub Copilot CLI 使用其自己的许可，且需要单独的账号权限。
-
-本项目是独立项目，与 Autodesk、GitHub、Microsoft 没有隶属或背书关系。Navisworks、Revit、AutoCAD 是 Autodesk 的商标，GitHub Copilot 是 GitHub 的商标。
+[MIT license](LICENSE) · [Third-party notices](THIRD-PARTY-NOTICES.md). GitHub Copilot CLI has separate licensing and account requirements. This independent project is not affiliated with or endorsed by Autodesk, GitHub or Microsoft. Navisworks, Revit and AutoCAD are Autodesk trademarks; GitHub Copilot is a GitHub trademark.
